@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'settings_controller.dart';
 
-enum TemaJuego { base, futurista }
-
 List<String> imagenes = [
   './../assets/base/background.png',
   './../assets/futurista/background.png',
@@ -49,14 +47,30 @@ class _ConfiguracionPageState extends State<ConfiguracionPage> {
                       _temaSeleccionado = nuevoValor;
                     });
                   },
-                  items: const <DropdownMenuItem<TemaJuego>>[
+                  items: <DropdownMenuItem<TemaJuego>>[
                     DropdownMenuItem<TemaJuego>(
                       value: TemaJuego.base,
-                      child: Text('Base'),
+                      child: Text(
+                        widget.settingsController.getTemaNombre(
+                          TemaJuego.base.index,
+                        ),
+                      ),
                     ),
                     DropdownMenuItem<TemaJuego>(
                       value: TemaJuego.futurista,
-                      child: Text('Futurista'),
+                      child: Text(
+                        widget.settingsController.getTemaNombre(
+                          TemaJuego.futurista.index,
+                        ),
+                      ),
+                    ),
+                    DropdownMenuItem<TemaJuego>(
+                      value: TemaJuego.hangcat,
+                      child: Text(
+                        widget.settingsController.getTemaNombre(
+                          TemaJuego.hangcat.index,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -64,8 +78,8 @@ class _ConfiguracionPageState extends State<ConfiguracionPage> {
             ),
             Row(
               children: [
-                Image.asset(imagenes[_temaSeleccionado!.index],
-                width: 100,)
+                // Image.asset(imagenes[_temaSeleccionado!.index], width: 100),
+                widget.settingsController.showTemaBackground(150),
               ],
             ),
             Row(

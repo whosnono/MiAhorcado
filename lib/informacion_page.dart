@@ -24,7 +24,7 @@ class InformacionPage extends StatelessWidget {
               children: [
                 Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [Image.asset('/assets/gato.png', width: 100)],
+                  children: [Image.asset('./../assets/gato.png', width: 100)],
                 ),
                 const Column(
                   mainAxisAlignment: MainAxisAlignment.center,
